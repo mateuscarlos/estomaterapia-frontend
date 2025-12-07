@@ -107,7 +107,7 @@ jobs:
       - name: Health check
         run: |
           sleep 30
-          STATUS=$(curl -o /dev/null -s -w "%{http_code}" -L ${{ steps.deploy.outputs.url }})
+          STATUS=$(curl -o /dev/null -s -w "%{http_code}" -L ${{ steps.deploy.outputs.url }}/login)
           if [ "$STATUS" -eq 200 ] || [ "$STATUS" -eq 301 ] || [ "$STATUS" -eq 302 ] || [ "$STATUS" -eq 307 ] || [ "$STATUS" -eq 308 ]; then
             echo "✅ Health check passed! Status: $STATUS"
           else
