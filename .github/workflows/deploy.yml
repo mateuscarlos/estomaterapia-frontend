@@ -106,9 +106,14 @@ jobs:
       
       - name: Health check
         run: |
-          sleep 10
-          curl -f ${{ steps.deploy.outputs.url }} || exit 1
-          echo "✅ Health check passed!"
+          sleep 30
+          STATUS=$(curl -o /dev/null -s -w "%{http_code}" -L ${{ steps.deploy.outputs.url }})
+          if [ "$STATUS" -eq 200 ] || [ "$STATUS" -eq 301 ] || [ "$STATUS" -eq 302 ] || [ "$STATUS" -eq 307 ] || [ "$STATUS" -eq 308 ]; then
+            echo "✅ Health check passed! Status: $STATUS"
+          else
+            echo "❌ Health check failed with status: $STATUS"
+            exit 1
+          fi
 
   # ==========================================
   # JOB 3: Generate Types from OpenAPI (opcional)
