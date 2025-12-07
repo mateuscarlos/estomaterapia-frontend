@@ -32,6 +32,8 @@ jobs:
       
       - name: Lint with ESLint
         run: npm run lint
+        env:
+          CI: true
       
       - name: Type check with TypeScript
         run: npm run type-check
