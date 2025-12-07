@@ -70,7 +70,7 @@ yarn dev
 - **PWA**: next-pwa 5.6.0
 - **Validation**: Zod 3.23.0
 - **Icons**: Lucide React
-- **Deploy**: Vercel
+- **Deploy**: Vercel.
 
 ## 📁 Estrutura do Projeto
 
